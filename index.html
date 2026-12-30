@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusStudy — Pomodoro Timer with Tasks</title>
+  <meta name="description" content="A simple Pomodoro study timer with task management, subject tags and daily focus statistics. Built with HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🍅</span>
+      <div>
+        <h1>FocusStudy</h1>
+        <p>Pomodoro timer with tasks for students</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <main class="layout">
+    <!-- Timer panel -->
+    <section class="card timer-card" aria-label="Pomodoro timer">
+      <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+        <button class="mode-tab active" data-mode="focus" type="button">Focus</button>
+        <button class="mode-tab" data-mode="shortBreak" type="button">Short Break</button>
+        <button class="mode-tab" data-mode="longBreak" type="button">Long Break</button>
+      </div>
+
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="96" />
+          <circle id="ringProgress" class="ring-progress" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="timer-center">
+          <div id="timeDisplay" class="time-display">25:00</div>
+          <div id="sessionLabel" class="session-label">Ready to focus</div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="startPauseBtn" class="btn btn-primary" type="button">▶ Start</button>
+        <button id="resetBtn" class="btn" type="button">↺ Reset</button>
+        <button id="skipBtn" class="btn" type="button">⏭ Skip</button>
+      </div>
+
+      <div class="settings-row">
+        <label>Focus (min)
+          <input id="focusMinutes" type="number" min="1" max="120" value="25" />
+        </label>
+        <label>Short break
+          <input id="shortBreakMinutes" type="number" min="1" max="60" value="5" />
+        </label>
+        <label>Long break
+          <input id="longBreakMinutes" type="number" min="1" max="90" value="15" />
+        </label>
+      </div>
+
+      <div class="stats-row" aria-label="Today's statistics">
+        <div class="stat">
+          <span id="statSessions" class="stat-value">0</span>
+          <span class="stat-label">Sessions today</span>
+        </div>
+        <div class="stat">
+          <span id="statMinutes" class="stat-value">0</span>
+          <span class="stat-label">Focus minutes</span>
+        </div>
+        <div class="stat">
+          <span id="statTasks" class="stat-value">0/0</span>
+          <span class="stat-label">Tasks done</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasks panel -->
+    <section class="card tasks-card" aria-label="Study tasks">
+      <h2>Study Tasks</h2>
+      <form id="taskForm" class="task-form">
+        <input id="taskInput" type="text" placeholder="What will you study? e.g. Philosophy Unit 2 notes" maxlength="120" required />
+        <select id="subjectSelect" aria-label="Subject">
+          <option value="General">General</option>
+          <option value="Philosophy">Philosophy</option>
+          <option value="Nai Talim">Nai Talim</option>
+          <option value="Biological Science">Biological Science</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="btn btn-primary" type="submit">+ Add</button>
+      </form>
+
+      <p id="activeTaskLabel" class="active-task-label">No active task selected. Click a task to focus on it.</p>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyTasks" class="empty-note">No tasks yet. Add your first study task above.</p>
+
+      <div class="task-footer">
+        <button id="clearDoneBtn" class="btn btn-small" type="button">Clear completed</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>FocusStudy · Built by <a href="https://github.com/AmanMz07" target="_blank" rel="noopener">Aman Minj</a> · MIT License</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
